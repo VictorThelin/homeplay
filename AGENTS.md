@@ -1,0 +1,73 @@
+# AGENTS.md – homeplay (webbsidorna)
+
+Publika sidor för Homeplay på GitHub Pages: victorthelin.github.io/homeplay. Själva appen och alla
+beslut finns i det privata arkivet `VictorThelin/tittarn` (docs/HOMEPLAY.md).
+
+## Filerna
+
+- `index.html` – Hämta Homeplay (länkar till APK:n, TestFlight m.m.).
+- `tv.html` – inloggning av TV:n: QR-koden på TV:n leder hit med `?k=<kod>`.
+- `integritet.html` – integritetspolicyn.
+- `yt.html` – trailer.
+- `demo.m3u` – demolista.
+- APK:n laddas upp som Release ("Latest" = den alla får), aldrig som fil i arkivet.
+
+## Regler
+
+- Allt här är publikt och går ut direkt när det hamnar på `main`. Ändra bara efter Victors ja.
+- Inga nycklar, personuppgifter eller adresser till IPTV-servern i sidorna.
+- All text på svenska.
+- Adressen `/homeplay/tv.html?k=…` får inte ändras. Appen och filerna i
+  `VictorThelin/victorthelin.github.io` (`.well-known/`) bygger på den.
+
+## Code Review Rules
+
+Flagga särskilt:
+
+- Trasiga länkar, särskilt till APK:n och TestFlight.
+- Ändringar som bryter `tv.html?k=…`.
+- Nycklar, personuppgifter eller text som inte är på svenska.
+
+## Samarbete: Claude och Codex
+
+Det här arkivet används av både Claude (Claude Code) och Codex (OpenAI). Båda läser den här filen –
+Claude via `CLAUDE.md`, som importerar den. Victor bestämmer; agenterna hjälper och granskar varandra.
+Den här delen är likadan i alla Victors arkiv – ändras den, ändra den överallt.
+
+### Vem gör vad
+
+- Den som fick uppgiften äger den tills den är klar eller överlämnad. Den andra granskar.
+- Två agenter jobbar aldrig i samma branch samtidigt.
+- Jobbar båda i arkivet: egen branch per agent, `claude/<kort-namn>` eller `codex/<kort-namn>`.
+  Ändringarna går in via pull request, och Victor slår ihop.
+
+### Överlämning
+
+När du blir klar eller lämnar över, skriv i pull requesten eller issuen:
+
+- **Klart:** vad som är gjort
+- **Kvar:** vad som återstår
+- **Testat:** hur det är testat, eller varför det inte är det
+- **Frågor:** det Victor eller den andra agenten måste ta ställning till
+
+### Fråga den andra på Victors dator
+
+- **Claude → Codex** (Codex-pluginet i Claude Code):
+  `/codex:review` granskar ändringarna, `/codex:adversarial-review <fokus>` ifrågasätter ett vägval
+  och `/codex:rescue <uppgift>` lämnar över en uppgift till Codex.
+- **Codex → Claude:** kör `claude -p "<fråga>" --allowedTools "Read,Grep,Glob"` i arkivets mapp
+  för en andra åsikt utan ändringar. Kommandot behöver nätet, så be om godkännande att köra det
+  utanför sandlådan.
+
+### På GitHub
+
+- `@claude <uppgift>` i en issue eller pull request startar Claude (`.github/workflows/claude.yml`).
+- `@codex review` i en pull request ber Codex granska den.
+- Skriv aldrig `@claude` eller `@codex` i dina egna kommentarer om inte Victor bett om det. Annars
+  kan agenterna starta varandra i en loop och äta upp Victors kvoter.
+
+### Gemensamma regler
+
+- Hemligheter (nycklar, lösenord, konton) hamnar aldrig i git.
+- Inget som kostar pengar eller når användare – molnbyggen, släpp, publicering – utan Victors ja.
+- Gissa inte: är något oklart, fråga Victor i pull requesten eller issuen.
